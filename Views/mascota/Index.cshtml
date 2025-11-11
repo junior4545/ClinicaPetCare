@@ -1,0 +1,47 @@
+﻿@model IEnumerable<ClinicaPetCare.Models.Mascota>
+@{
+    ViewData["Title"] = "Lista de Mascotas";
+}
+
+<h2 class="mb-3 text-primary">🐾 Lista de Mascotas</h2>
+
+<a class="btn btn-success mb-3" asp-action="Crear">Agregar nueva</a>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Especie</th>
+            <th>Sexo</th>
+            <th>Raza</th>
+            <th>Edad</th>
+            <th>Dueño</th>
+            <th>Teléfono</th>
+            <th>Fecha Ingreso</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.Id</td>
+                <td>@m.Nombre</td>
+                <td>@m.Especie</td>
+                <td>@m.Sexo</td>
+                <td>@m.Raza</td>
+                <td>@m.Edad</td>
+                <td>@m.NombreDueno</td>
+                <td>@m.Telefono</td>
+                <td>@m.FechaIngreso.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a class="btn btn-info btn-sm" asp-action="Detalles" asp-route-id="@m.Id">Detalles</a>
+                    <a class="btn btn-warning btn-sm" asp-action="Editar" asp-route-id="@m.Id">Editar</a>
+                    <a class="btn btn-danger btn-sm" asp-action="Eliminar" asp-route-id="@m.Id"
+                       onclick="return confirm('¿Desea eliminar esta mascota?');">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

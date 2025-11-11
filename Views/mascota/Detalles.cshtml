@@ -1,0 +1,17 @@
+﻿@model ClinicaPetCare.Models.Mascota
+
+<h2>Detalles de Mascota</h2>
+
+<div class="card p-3 mt-3 shadow-sm">
+    <p><strong>ID:</strong> @Model.Id</p>
+    <p><strong>Nombre:</strong> @Model.Nombre</p>
+    <p><strong>Especie:</strong> @Model.Especie</p>
+    <p><strong>Sexo:</strong> @Model.Sexo</p>
+    <p><strong>Raza:</strong> @Model.Raza</p>
+    <p><strong>Edad:</strong> @Model.Edad</p>
+    <p><strong>Dueño:</strong> @Model.NombreDueno</p>
+    <p><strong>Teléfono:</strong> @Model.Telefono</p>
+    <p><strong>Fecha de Ingreso:</strong> @Model.FechaIngreso.ToString("yyyy-MM-dd")</p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Volver</a>
